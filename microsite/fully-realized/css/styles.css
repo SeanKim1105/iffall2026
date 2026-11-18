@@ -1,0 +1,761 @@
+/* ---------- COLORS AND FONTS ---------- */
+
+:root {
+  --paper: #f7f4eb;
+  --dark-green: #233000;
+  --olive: #5e6600;
+  --body-text: #666a56;
+  --sage: #dce2c9;
+  --sand: #eee9db;
+  --line: #dcd8cb;
+  --line-dark: #c9c6b6;
+  --line-on-dark: rgba(220, 226, 201, 0.3);
+
+  --font-heading: "Rufina", Georgia, serif;
+  --font-body: "Lato", Arial, sans-serif;
+}
+
+/* ---------- BASE ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body-text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--dark-green);
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+h1 {
+  margin-bottom: 26px;
+  font-size: 72px;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 48px;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  margin-bottom: 14px;
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+h4 {
+  margin-bottom: 10px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+p {
+  margin-bottom: 18px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: 90%;
+  max-width: 1264px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.eyebrow {
+  margin-bottom: 22px;
+  color: var(--olive);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-intro {
+  margin-bottom: 28px;
+}
+
+.callout {
+  margin-top: 26px;
+  color: var(--olive);
+  font-family: var(--font-heading);
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+figcaption {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+  padding: 64px 0 52px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.hero-description {
+  max-width: 470px;
+  margin-bottom: 28px;
+  font-size: 21px;
+  line-height: 1.55;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  color: var(--paper);
+  background: var(--dark-green);
+  border-radius: 24px 0 24px 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  background: var(--olive);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.button span {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.button:hover span {
+  transform: translateX(5px);
+}
+
+.hero-photo img {
+  height: 600px;
+}
+
+.hero-photo figcaption {
+  font-family: var(--font-heading);
+  font-size: 15px;
+}
+
+/* ---------- STICKY NAVIGATION ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 0;
+}
+
+.site-brand {
+  color: var(--dark-green);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav ul a {
+  display: block;
+  padding: 9px 16px;
+  color: var(--dark-green);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* Leaf-shaped highlight: two opposite corners are rounded */
+.site-nav ul a:hover {
+  background: var(--sage);
+  border-radius: 16px 0 16px 0;
+}
+
+.site-nav ul a.active {
+  color: var(--paper);
+  background: var(--dark-green);
+  border-radius: 16px 0 16px 0;
+}
+
+/* ---------- DARK SECTIONS ---------- */
+
+.section-dark {
+  color: var(--sage);
+  background: var(--dark-green);
+}
+
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: var(--paper);
+}
+
+.section-dark .eyebrow,
+.section-dark figcaption {
+  color: var(--sage);
+}
+
+/* ---------- PROPAGATION ---------- */
+
+.supplies {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 12px 0 36px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-on-dark);
+  border-bottom: 1px solid var(--line-on-dark);
+  font-size: 14px;
+}
+
+.supplies p {
+  margin: 0;
+}
+
+.supplies strong {
+  text-transform: uppercase;
+}
+
+.propagation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step img {
+  height: 250px;
+  margin-bottom: 22px;
+}
+
+.step h3 {
+  font-size: 23px;
+}
+
+.step-number {
+  margin-right: 10px;
+  color: var(--sage);
+  font-size: 18px;
+}
+
+.step p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.section-note {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-on-dark);
+  font-size: 16px;
+}
+
+/* ---------- MEET POTHOS ---------- */
+
+.meet-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.silhouette-figure {
+  text-align: center;
+}
+
+.plant-silhouette {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.silhouette-figure figcaption {
+  color: var(--olive);
+  font-family: var(--font-heading);
+  font-size: 16px;
+}
+
+/* ---------- LIGHT AND EVERYDAY CARE ---------- */
+
+.care-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.care-list {
+  display: grid;
+  gap: 26px;
+}
+
+.care-list h3 {
+  margin-bottom: 6px;
+  font-size: 25px;
+}
+
+.care-list p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.care-photo {
+  height: 500px;
+}
+
+/* ---------- WATERING ---------- */
+
+.watering-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.soil-check {
+  padding: 38px;
+  background: var(--sand);
+}
+
+.soil-check > h3 {
+  font-size: 33px;
+}
+
+.soil-check > p {
+  font-size: 17px;
+}
+
+.soil-check details {
+  border-top: 1px solid var(--line-dark);
+}
+
+.soil-check details:last-child {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.soil-check summary {
+  padding: 18px 0;
+  color: var(--dark-green);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.soil-answer {
+  padding: 4px 0 22px;
+}
+
+.soil-answer p {
+  font-size: 16px;
+}
+
+/* ---------- SOIL AND REPOTTING ---------- */
+
+.soil-section {
+  padding-top: 0;
+}
+
+.soil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.soil-photo {
+  height: 460px;
+}
+
+/* ---------- TROUBLESHOOTING ---------- */
+
+.section-sand {
+  background: var(--sand);
+}
+
+.troubleshooting-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.35fr;
+  gap: 80px;
+}
+
+.faq details {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.faq details:first-child {
+  padding-top: 0;
+}
+
+.faq summary {
+  color: var(--dark-green);
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.faq details p {
+  margin-top: 12px;
+  font-size: 17px;
+}
+
+.safety-note {
+  margin-top: 46px;
+  padding: 28px 32px;
+  background: var(--paper);
+}
+
+.safety-note h3 {
+  font-size: 25px;
+}
+
+.safety-note p {
+  font-size: 16px;
+}
+
+/* ---------- FOOTER ---------- */
+
+.site-footer {
+  padding: 28px 0;
+  color: var(--sage);
+  background: var(--dark-green);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+/* ---------- PHOTOS: TILT AND TAPE ---------- */
+
+.tilt-left {
+  transform: rotate(-2deg);
+}
+
+.tilt-right {
+  transform: rotate(2deg);
+}
+
+.step:nth-child(odd) img {
+  transform: rotate(-1.5deg);
+}
+
+.step:nth-child(even) img {
+  transform: rotate(1.5deg);
+}
+
+.taped {
+  position: relative;
+}
+
+.taped::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  width: 140px;
+  height: 48px;
+  margin: 0 auto;
+  background-image: url("../images/tape-light.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: rotate(-3deg);
+}
+
+.tape-dark::before {
+  background-image: url("../images/tape-dark.png");
+}
+
+/* ---------- QUIRKY STEP PHOTOS ---------- */
+
+/* The curve in cubic-bezier() makes the photo overshoot and settle, like a bounce */
+.step img {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 0.35s,
+    box-shadow 0.35s;
+}
+
+.step img:hover {
+  z-index: 5;
+  border-radius: 0 40px 0 40px;
+  box-shadow: 0 0 0 8px var(--paper), 0 18px 30px rgba(0, 0, 0, 0.4);
+}
+
+.step:nth-child(odd) img:hover {
+  transform: scale(1.2) rotate(3deg);
+}
+
+.step:nth-child(even) img:hover {
+  transform: scale(1.2) rotate(-3deg);
+}
+
+/* ---------- LEAF TOUCHES ---------- */
+
+.soil-check,
+.safety-note {
+  border-radius: 0 36px 0 36px;
+}
+
+.care-list h3::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 16px;
+  margin-right: 10px;
+  background: var(--sage);
+  border-radius: 0 100% 0 100%;
+}
+
+.soil-check summary,
+.faq summary {
+  transition: color 0.2s;
+}
+
+.soil-check summary:hover,
+.faq summary:hover {
+  color: var(--olive);
+}
+
+/* ---------- PAGE HEIGHT ---------- */
+
+main {
+  min-height: 75vh;
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1100px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .soil-section {
+    padding-top: 0;
+  }
+
+  .hero-grid,
+  .meet-grid,
+  .care-grid,
+  .watering-grid,
+  .soil-grid,
+  .troubleshooting-grid {
+    gap: 40px;
+  }
+
+  .propagation-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 26px;
+  }
+
+  .step img {
+    height: 300px;
+  }
+
+  .supplies {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .soil-check {
+    padding: 28px;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+  body {
+    font-size: 17px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .soil-section {
+    padding-top: 0;
+  }
+
+  .hero {
+    padding: 52px 0 36px;
+  }
+
+  .hero-grid,
+  .meet-grid,
+  .care-grid,
+  .watering-grid,
+  .soil-grid,
+  .troubleshooting-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  h1 {
+    font-size: 54px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 19px;
+  }
+
+  .hero-photo img {
+    height: 300px;
+  }
+
+  .site-nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .site-nav ul {
+    gap: 4px;
+  }
+
+  .site-nav ul a {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .propagation-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .step img {
+    height: 260px;
+  }
+
+  .step h3 {
+    font-size: 26px;
+  }
+
+  .care-photo {
+    height: 380px;
+  }
+
+  .soil-photo {
+    height: 300px;
+  }
+
+  .soil-check {
+    padding: 26px;
+  }
+
+  .safety-note {
+    padding: 24px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .step:nth-child(odd) img:hover,
+  .step:nth-child(even) img:hover {
+    transform: scale(1.05) rotate(2deg);
+  }
+
+  .taped::before {
+    top: -16px;
+    width: 110px;
+    height: 38px;
+  }
+}
