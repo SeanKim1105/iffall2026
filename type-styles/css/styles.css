@@ -51,7 +51,7 @@ section {
 .ls-0.05em { letter-spacing: 0.05em; }
 .ls-0.3em { letter-spacing: 0.3em; }
 
-.tt-regular { text-transform: regular; }
+.tt-normal { text-transform: normal; }
 .tt-uppercase { text-transform: uppercase; }
 .tt-lowercase { text-transform: lowercase; }
 .tt-capitalize { text-transform: capitalize; }
