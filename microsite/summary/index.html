@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pothos Care Guide · Project Summary · Sean</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark-green: #233000;
+      --olive: #5e6600;
+      --sage: #dce2c9;
+      --sage-mid: #94a881;
+      --sand: #eee9db;
+      --ink: #2b2e22;
+      --body: #4f5342;
+      --line: #dcd8cb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--body);
+      font-family: "Lato", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .page {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 56px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 32px 96px;
+    }
+
+    /* ---------- Sticky table of contents ---------- */
+    .toc {
+      position: sticky;
+      top: 32px;
+      align-self: start;
+      padding-left: 16px;
+      border-left: 3px solid var(--sage-mid);
+    }
+
+    .toc p {
+      margin: 0 0 10px;
+      color: var(--olive);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: toc;
+    }
+
+    .toc li {
+      counter-increment: toc;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .toc li::before {
+      content: counter(toc, decimal-leading-zero) "  ";
+      color: var(--sage-mid);
+    }
+
+    .toc a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      color: var(--olive);
+      text-decoration: underline;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      margin-bottom: 48px;
+      padding: 40px 44px;
+      border-radius: 32px 0 32px 0;
+      background: var(--sand);
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--olive);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--dark-green);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+    }
+
+    h1 {
+      font-size: 64px;
+      line-height: 1;
+    }
+
+    header .lead {
+      max-width: 620px;
+      margin: 18px 0 28px;
+      font-size: 19px;
+    }
+
+    /* Quick facts */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 0;
+    }
+
+    .facts div {
+      padding: 14px 16px;
+      border-radius: 14px 0 14px 0;
+      background: #fff;
+    }
+
+    .facts dt {
+      color: var(--olive);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .facts dd {
+      margin: 4px 0 0;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 24px;
+    }
+
+    section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: 40px;
+      line-height: 1.1;
+    }
+
+    h2 span {
+      margin-right: 12px;
+      color: var(--sage-mid);
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    /* Pull quote */
+    .pull {
+      margin: 24px 0;
+      padding: 18px 24px;
+      border-left: 4px solid var(--sage-mid);
+      color: var(--dark-green);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 26px;
+      line-height: 1.3;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      margin: 20px 0 8px;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    th {
+      padding: 10px 14px;
+      color: var(--olive);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-align: left;
+      text-transform: uppercase;
+      border-bottom: 2px solid var(--sage-mid);
+    }
+
+    td {
+      padding: 12px 14px;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    td:first-child {
+      width: 22%;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Feature chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      padding: 6px 14px;
+      border-radius: 14px 0 14px 0;
+      color: var(--dark-green);
+      background: var(--sage);
+      font-size: 14px;
+    }
+
+    /* Before / after process */
+    .timeline {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timeline li {
+      position: relative;
+      padding: 0 0 18px 30px;
+      border-left: 3px solid var(--sage-mid);
+    }
+
+    .timeline li:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: -9px;
+      width: 15px;
+      height: 15px;
+      border-radius: 0 100% 0 100%;
+      background: var(--dark-green);
+    }
+
+    .timeline strong {
+      color: var(--ink);
+    }
+
+    /* Two-column challenge / success boxes */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .box {
+      padding: 22px 26px;
+      border-radius: 24px 0 24px 0;
+      background: var(--sand);
+    }
+
+    .box.good {
+      background: var(--sage);
+    }
+
+    .box h3 {
+      margin-bottom: 8px;
+      font-size: 26px;
+    }
+
+    .box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    .box li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 32px;
+      color: var(--sage-mid);
+      font-size: 14px;
+    }
+
+    /* ---------- Phones ---------- */
+    @media (max-width: 800px) {
+      .page {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 28px 20px 64px;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      header {
+        padding: 28px 24px;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+
+      .facts,
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      h2 {
+        font-size: 32px;
+      }
+
+      td:first-child {
+        width: 34%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <nav class="toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#topic">The topic</a></li>
+        <li><a href="#director">Creative director</a></li>
+        <li><a href="#design">Design approach</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#ai">AI use</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <header>
+        <p class="eyebrow">Project summary · Interaction Foundations 2026</p>
+        <h1>Pothos Care Guide</h1>
+        <p class="lead">
+          A microsite that teaches people what a pothos is and how to take care
+          of one, designed to be educational while still being fun to scroll through.
+        </p>
+
+        <dl class="facts">
+          <div><dt>Designer &amp; developer</dt><dd>Sean</dd></div>
+          <div><dt>Creative director</dt><dd>Lucia Thomas</dd></div>
+          <div><dt>Built with</dt><dd>HTML, CSS, a little JavaScript</dd></div>
+          <div><dt>Design tools</dt><dd>Figma, Photoshop</dd></div>
+        </dl>
+      </header>
+
+      <section id="topic">
+        <h2><span>01</span>My understanding of the topic</h2>
+        <p>
+          I am not really a nature or plant person, so before I made this microsite
+          I didn't even know pothos existed. Maybe that's going too far, because I had
+          seen the plant before, but I never knew it was called a pothos. I always
+          thought of it as a regular houseplant, which, to be fair, it kind of is.
+        </p>
+        <p>
+          I thought it was going to be a boring topic, but the challenge of trying to
+          make my site educational while also fun and cool turned out to be very
+          interesting and difficult.
+        </p>
+        <p class="pull">
+          My number one objective was to properly inform the viewer what a pothos is
+          and how to take care of it.
+        </p>
+        <p>
+          As a COMDES second major going into law in a couple years (hopefully), I typically focus on making art that looks cool to
+          me, so this project was a breath of fresh air.
+        </p>
+      </section>
+
+      <section id="director">
+        <h2><span>02</span>Working with my creative director</h2>
+        <p>
+          Lucia, my creative director, and I worked really well together. She gave me
+          ideas for how to organize my website and what to talk about, like the
+          different pothos varieties and how to propagate one.
+        </p>
+        <p>
+          After we discussed an outline of the topics I should cover, she refined my
+          site by giving me design-based advice, like using a separate HTML page for
+          each topic, pointing out things I had missed, and suggesting features I should add.
+        </p>
+        <p>
+          Every week I slowly built on my website based on her advice, but I also took
+          some creative liberties of my own and ignored some suggestions if I didn't
+          think they looked good in the end. For example, at first each topic was going
+          to be separate from the others, so propagation would be its own page, and so on.
+          I liked it at first, but each topic was too short, so I combined all the pages together.
+        </p>
+      </section>
+
+      <section id="design">
+        <h2><span>03</span>Design approach</h2>
+        <p>
+          While designing this project, I wanted to focus on visual artifacts and small
+          easter eggs that the reader would enjoy. I did not want a wall of text with
+          some photos, so I added activities like the quiz and a lot of hover effects
+          for the buttons.
+        </p>
+        <p>
+          One easter egg is that if you click "Wait!!! Before we start our pothos
+          journey…", it bounces up and down. It's very minor, but fun, to me at least.
+          I also wanted the overall aesthetic to be modern and informative, but I added
+          small aesthetic choices like tape to make the website feel friendlier overall.
+        </p>
+        <ul class="chips" aria-label="Site features">
+          <li>Poster-style POTHOS cover</li>
+          <li>Leaf-and-vine side menu</li>
+          <li>Pothos type picker</li>
+          <li>Quick quiz</li>
+          <li>Bouncing "Wait!!!" heading</li>
+          <li>Taped, tilted photos</li>
+          <li>Hover effects</li>
+          <li>Plant SOS symptom cards</li>
+        </ul>
+      </section>
+
+      <section id="process">
+        <h2><span>04</span>Design &amp; development process</h2>
+        <p>
+          I was very happy with my process until I had a quick change of mind at the end.
+          I really liked my fully realized microsite for a long time, but in the end
+          (perhaps I looked at it for too long), I had a change of heart and thought it
+          was a little too boring. So I changed the entire layout of the cover page and
+          added a lot more features, like the side navbar.
+        </p>
+        <p>
+          To complete the project with the effects I wanted, I really had to grind it out,
+          unlike the weeks before, which were very calm and casual. Because I didn't have
+          the technical skills or the time to figure it all out myself, I had to rely
+          heavily on AI.
+        </p>
+        <ol class="timeline">
+          <li><strong>Outline.</strong> Planned the topics with Lucia.</li>
+          <li><strong>First build.</strong> A simple HTML and CSS site using what we learned in class.</li>
+          <li><strong>Weekly refinement.</strong> Added pages, tape, hover effects and the pothos type picker based on feedback.</li>
+          <li><strong>Fully realized site.</strong> A version I was happy with for a long time.</li>
+          <li><strong>Late redesign.</strong> New cover designed in Figma and Photoshop, plus the side menu, journey section, quiz and Plant SOS cards.</li>
+        </ol>
+      </section>
+
+      <section id="tools">
+        <h2><span>05</span>Tools</h2>
+        <table>
+          <thead>
+            <tr><th>Tool</th><th>What I used it for</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Figma</td><td>Planning the layout of the new cover page</td></tr>
+            <tr><td>Photoshop</td><td>The cover artwork (plant and POTHOS lettering), the leaf icon, and preparing images</td></tr>
+            <tr><td>VS Code</td><td>Writing and organizing the HTML, CSS and JavaScript files</td></tr>
+            <tr><td>Google Chrome</td><td>Previewing the site at laptop and phone sizes</td></tr>
+            <tr><td>AI</td><td>Organizing my code, troubleshooting, and helping me add cool effects I couldn't code on my own yet, like the bouncing heading, the quiz, the leaf menu and hover effects</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="ai">
+        <h2><span>06</span>Where and how I used AI</h2>
+        <p>
+          That brings us to AI use. I will not sugarcoat it: I used AI extensively for
+          this project. It helped me organize my code, build features I could not make
+          on my own (some parts were even in JavaScript), troubleshoot, and more.
+        </p>
+        <p>
+          This allowed me to create the visual artifacts I wanted in Photoshop and base
+          my website on a layout I created in Figma, tools I am much more comfortable
+          with, and turn them into a website, something I didn't know how to do before this class. I used AI a lot more to design this summary than my microsite which was, again, based on a figma design I did.
+        </p>
+        <table>
+          <thead>
+            <tr><th>Area</th><th>How AI helped</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Organizing code</td><td>Cleaned up my HTML and CSS and flagged things I hadn't learned yet</td></tr>
+            <tr><td>Building features</td><td>Wrote the layout and effects CSS and the JavaScript for the type picker, quiz and bouncing heading</td></tr>
+            <tr><td>Troubleshooting</td><td>Figured out why images didn't load, why colors disappeared and why the footer left a gap</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="reflection">
+        <h2><span>07</span>Reflection</h2>
+        <p>
+          I think this class truly helped me learn the basics of coding and the language
+          of HTML, but honestly, I don't think coding, and perhaps website making, is for me yet.
+          I enjoyed making the website; it was one of the coolest projects of this
+          semester, and I had a great creative director. I just need more practice!
+        </p>
+        <p>
+          I still think there's a decent coding skill gap I need to fill, but with the
+          tips you gave us and the visual research I did, I think I have the design portion down.
+        </p>
+        <p>
+          This class also taught me to think about the user experience: how to organize
+          a good website, what a good website should have, and why a bad one is so
+          frustrating. These are all things AI can't account for.
+        </p>
+        <p>
+          I had a lot of great ideas, but I couldn't implement some of them because I
+          didn't know how in time. AI helped me create and refine some of those ideas.
+          I also want to note that all of my pages are based on a Figma layout I built,
+          and I used visual artifacts that I created in Photoshop. I didn't create
+          my microsite out of thin air, as I still had to rely on techniques taught by both of you and rely on the coding knowledge I gained from this class.
+        </p>
+        <p class="pull">
+          Overall, I can't believe I know how to make a website now, and I'm really grateful.
+        </p>
+        <p>
+          I'm also really happy with how my website turned out. It's so cool to have the
+          foundation and the design skills to make future websites, but I also know that
+          if I want to build more complex ideas, I need to brush up on my coding skills.
+        </p>
+        <footer>Sean · Interaction Foundations 2026</footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
