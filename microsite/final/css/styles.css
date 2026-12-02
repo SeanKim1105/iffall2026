@@ -1,0 +1,1407 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap");
+
+/* ---------- COLORS AND FONTS ---------- */
+
+:root {
+  --paper: #ffffff;
+  --dark-green: #233000;
+  --olive: #5e6600;
+  --body-text: #5a5e4b;
+  --sage: #dce2c9;
+  --sand: #eee9db;
+  --sage-mid: #94a881;
+  --line: #dcd8cb;
+  --line-dark: #c9c6b6;
+  --line-on-dark: rgba(220, 226, 201, 0.3);
+
+  --font-heading: "Rufina", Georgia, serif;
+  --font-body: "Lato", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* ---------- BASE ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body-text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--dark-green);
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+h1 {
+  margin-bottom: 26px;
+  font-size: 72px;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 48px;
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  margin-bottom: 14px;
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+h4 {
+  margin-bottom: 10px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+p {
+  margin-bottom: 18px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  width: 90%;
+  max-width: 1264px;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+/* Less space above and below (used on Meet your pothos) */
+.section-compact {
+  padding: 56px 0;
+}
+
+.eyebrow {
+  margin-bottom: 22px;
+  color: var(--olive);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-intro {
+  margin-bottom: 28px;
+}
+
+.callout {
+  margin-top: 26px;
+  color: var(--olive);
+  font-family: var(--font-heading);
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+figcaption {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ---------- HERO ---------- */
+
+.button {
+  display: inline-block;
+  padding: 14px 26px;
+  border-radius: 999px;
+  color: var(--dark-green);
+  background: var(--sage-mid);
+  box-shadow: 0 3px 0 rgba(35, 48, 0, 0.35);
+  font-family: var(--font-heading);
+  font-size: 17px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.button:hover {
+  box-shadow: 0 5px 0 rgba(35, 48, 0, 0.35);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.button span {
+  display: inline-block;
+  margin-left: 10px;
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+
+.button:hover span {
+  transform: translateX(5px);
+}
+
+/* ---------- JOURNEY (how the guide is laid out) ---------- */
+
+.journey {
+  max-width: 1180px;
+  margin: 88px auto 0;
+  text-align: center;
+  /* leaves some space above the heading when the button scrolls here */
+  scroll-margin-top: 48px;
+}
+
+.journey h2 {
+  margin-bottom: 14px;
+}
+
+/* Three bounces, each one smaller (added by js/bounce.js on scroll and on click) */
+.journey h2.bounce-in {
+  cursor: pointer;
+}
+
+.journey h2.bounce {
+  animation: bounce 1.3s ease-out;
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+
+  15% {
+    transform: translateY(-26px);
+  }
+
+  32% {
+    transform: translateY(0);
+  }
+
+  46% {
+    transform: translateY(-14px);
+  }
+
+  60% {
+    transform: translateY(0);
+  }
+
+  72% {
+    transform: translateY(-6px);
+  }
+
+  84% {
+    transform: translateY(0);
+  }
+
+  92% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.journey-intro {
+  max-width: 620px;
+  margin: 0 auto 56px;
+  font-size: 18px;
+}
+
+/* Five steps in a row */
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-steps li {
+  position: relative;
+}
+
+/* Arrow after every step except the last */
+.journey-steps li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 2px;
+  right: -40px;
+  color: var(--sage-mid);
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* Step number */
+.step-leaf {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--olive);
+  font-family: var(--font-display);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.journey-steps h3 {
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+
+.journey-steps p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ---------- LEAF MENU ---------- */
+
+/* Links to #ids glide instead of jumping */
+html {
+  scroll-behavior: smooth;
+}
+
+/* height: 0 means the menu takes up no space on the page;
+   position: sticky keeps it in view while the guide scrolls past */
+.leaf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 0;
+}
+
+.leaf-nav ul {
+  position: absolute;
+  top: 26vh;
+  left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The vine: a solid line that joins the leaves */
+.leaf-nav ul::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 20px;
+  left: 18px;
+  border-left: 3px solid var(--sage-mid);
+  border-radius: 3px;
+}
+
+/* The vine tip (curling tendril and two small leaves) above the first leaf.
+   z-index: -1 tucks its stem behind the first leaf */
+.leaf-nav ul::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -64px;
+  left: 0;
+  width: 40px;
+  height: 70px;
+  background-image: url("../images/vine-tip.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* Leaves tilt left, right, left, right... so the column looks like a vine */
+.leaf-nav li:nth-child(1) {
+  --tilt: 32deg;
+}
+
+.leaf-nav li:nth-child(2) {
+  --tilt: -30deg;
+}
+
+.leaf-nav li:nth-child(3) {
+  --tilt: 34deg;
+}
+
+.leaf-nav li:nth-child(4) {
+  --tilt: -32deg;
+}
+
+.leaf-nav li:nth-child(5) {
+  --tilt: 30deg;
+}
+
+.leaf-nav li:nth-child(6) {
+  --tilt: -34deg;
+}
+
+.leaf-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dark-green);
+  font-family: var(--font-display);
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* The leaf picture, tilted by --tilt.
+   The white drop-shadow outlines it so it shows on the dark green section too */
+.leaf-nav a::before {
+  content: "";
+  flex: none;
+  width: 38px;
+  height: 46px;
+  background-image: url("../images/leaf-icon.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+  transform: rotate(var(--tilt));
+  transition: transform 0.25s;
+}
+
+.leaf-nav span {
+  padding: 7px 13px;
+  border: 1px solid var(--line-dark);
+  border-radius: 14px 0 14px 0;
+  background: var(--paper);
+  transition: background 0.25s, color 0.25s;
+}
+
+/* On hover the leaf swings a little further and grows */
+.leaf-nav a:hover::before,
+.leaf-nav a.active::before {
+  transform: rotate(calc(var(--tilt) - 14deg)) scale(1.15);
+}
+
+.leaf-nav a:hover span,
+.leaf-nav a.active span {
+  border-color: var(--sage-mid);
+  color: var(--dark-green);
+  background: var(--sage-mid);
+}
+
+/* Push the guide's content right so the menu never covers it */
+.guide .container {
+  padding-left: 160px;
+}
+
+/* ---------- COVER ---------- */
+
+/* overflow: hidden stops the tape from making the page scroll sideways */
+.hero {
+  overflow: hidden;
+  padding: 28px 0 80px;
+}
+
+/* The cover reaches almost to the edges of the screen */
+.hero .container {
+  width: auto;
+  max-width: none;
+  margin: 0 20px;
+}
+
+/* aspect-ratio keeps the box the same shape as the cover picture (2480 x 1364).
+   max-width stops it getting taller than the screen minus 28px above and below,
+   so the white space above and below the box is equal when the page opens */
+.cover {
+  position: relative;
+  max-width: calc((100vh - 56px) * 1.818);
+  aspect-ratio: 2480 / 1364;
+  margin: 0 auto;
+  border-radius: 32px;
+  background: var(--sand);
+}
+
+.cover-intro {
+  position: absolute;
+  top: 44px;
+  left: 44px;
+  z-index: 4;
+  margin: 0;
+  color: var(--dark-green);
+  font-family: var(--font-display);
+  font-size: 4.6vw;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.cover-side {
+  position: absolute;
+  top: 50px;
+  right: 44px;
+  z-index: 4;
+  width: 18vw;
+}
+
+/* Keeps the arrow on the same line as the words */
+.cover-side .button {
+  padding: 0.85vw 1.7vw;
+  font-size: 1.2vw;
+  white-space: nowrap;
+}
+
+/* Leaf-shaped button: two opposite corners round, two nearly square */
+.leaf-button {
+  border-radius: 2.2vw 0.3vw 2.2vw 0.3vw;
+}
+
+/* The arrow points down and bobs down on hover */
+.leaf-button:hover span {
+  transform: translateY(3px);
+}
+
+.cover-side p {
+  margin-bottom: 1.6vw;
+  font-family: var(--font-sans);
+  font-size: 1.05vw;
+  line-height: 1.65;
+}
+
+/* Small labels just above the two ends of the word */
+.cover-label {
+  position: absolute;
+  top: 41%;
+  z-index: 4;
+  margin: 0;
+  color: var(--body-text);
+  font-family: var(--font-sans);
+  font-size: 0.85vw;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cover-label-left {
+  left: 44px;
+}
+
+.cover-label-right {
+  right: 44px;
+  text-align: right;
+}
+
+.cover-art {
+  margin: 0;
+  font-size: 0;
+}
+
+/* The picture is made at the same shape as the box (2480 x 1364),
+   so it fills it, just a little smaller to leave room at the bottom */
+.cover-art img {
+  position: absolute;
+  bottom: 3%;
+  left: 2.5%;
+  width: 95%;
+}
+
+/* Two strips of tape: top-left and bottom-right corners of the cover box */
+.cover::before,
+.cover::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 160px;
+  height: 66px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12));
+}
+
+.cover::before {
+  top: -24px;
+  left: -46px;
+  background-image: url("../images/tape-corner-1.webp");
+  transform: rotate(-32deg);
+}
+
+.cover::after {
+  right: -46px;
+  bottom: -24px;
+  background-image: url("../images/tape-corner-2.webp");
+  transform: rotate(-30deg);
+}
+
+/* ---------- DARK SECTIONS ---------- */
+
+.section-dark {
+  color: var(--sage);
+  background: var(--dark-green);
+}
+
+.section-dark h2,
+.section-dark h3,
+.section-dark h4 {
+  color: var(--paper);
+}
+
+.section-dark .eyebrow,
+.section-dark figcaption {
+  color: var(--sage);
+}
+
+/* ---------- PROPAGATION ---------- */
+
+.supplies {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 12px 0 36px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line-on-dark);
+  border-bottom: 1px solid var(--line-on-dark);
+  font-size: 14px;
+}
+
+.supplies p {
+  margin: 0;
+}
+
+.supplies strong {
+  text-transform: uppercase;
+}
+
+.propagation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step img {
+  height: 250px;
+  margin-bottom: 22px;
+}
+
+.step h3 {
+  font-size: 23px;
+}
+
+.step-number {
+  margin-right: 10px;
+  color: var(--sage);
+  font-size: 18px;
+}
+
+.step p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.section-note {
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-on-dark);
+  font-size: 16px;
+}
+
+/* ---------- POTHOS PICKER ---------- */
+
+.picker {
+  margin: 48px 0 0;
+}
+
+/* Only the panel with the class "active" is shown (the arrows move it with JavaScript) */
+.type {
+  display: none;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.type.active {
+  display: grid;
+}
+
+.type-photo img {
+  height: 450px;
+  transform: rotate(-2deg);
+}
+
+.type-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  color: var(--olive);
+  font-family: var(--font-heading);
+  font-size: 17px;
+}
+
+.arrow {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 16px 0 16px 0;
+  color: var(--paper);
+  background: var(--dark-green);
+  font-size: 20px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.arrow:hover {
+  background: var(--olive);
+  transform: translateY(-2px);
+}
+
+.type-info h3 {
+  font-size: 46px;
+  letter-spacing: -0.03em;
+}
+
+.fact {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 16px;
+}
+
+/* ---------- QUICK QUIZ ---------- */
+
+.quiz {
+  margin-top: 64px;
+  padding: 28px 32px;
+  border-radius: 28px 0 28px 0;
+  background: var(--paper);
+}
+
+.quiz .eyebrow {
+  margin-bottom: 10px;
+}
+
+.quiz h3 {
+  margin-bottom: 18px;
+  font-size: 28px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.quiz-option {
+  padding: 10px 20px;
+  border: 1px solid var(--line-dark);
+  border-radius: 16px 0 16px 0;
+  color: var(--dark-green);
+  background: var(--paper);
+  font-family: var(--font-display);
+  font-size: 17px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.quiz-option:hover {
+  background: var(--sand);
+}
+
+/* Right answer turns dark green; wrong ones fade and get crossed out */
+.quiz-option.correct {
+  border-color: var(--dark-green);
+  color: var(--paper);
+  background: var(--dark-green);
+}
+
+.quiz-option.wrong {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.quiz-result {
+  min-height: 1.6em;
+  margin: 14px 0 0;
+  color: var(--olive);
+  font-size: 16px;
+}
+
+/* ---------- LIGHT AND EVERYDAY CARE ---------- */
+
+.care-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.care-list {
+  display: grid;
+  gap: 26px;
+}
+
+.care-list h3 {
+  margin-bottom: 6px;
+  font-size: 25px;
+}
+
+.care-list p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.care-photo {
+  height: 500px;
+}
+
+/* ---------- WATERING ---------- */
+
+.watering-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.soil-check {
+  padding: 38px;
+  border-radius: 0 36px 0 36px;
+  background: var(--paper);
+}
+
+.soil-check > h3 {
+  font-size: 33px;
+}
+
+.soil-check > p {
+  font-size: 17px;
+}
+
+.soil-check details {
+  border-top: 1px solid var(--line-dark);
+}
+
+.soil-check details:last-child {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.soil-check summary {
+  padding: 18px 0;
+  color: var(--dark-green);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.soil-check summary:hover {
+  color: var(--olive);
+}
+
+.soil-answer {
+  padding: 4px 0 22px;
+}
+
+.soil-answer p {
+  font-size: 16px;
+}
+
+/* ---------- SOIL AND REPOTTING ---------- */
+
+.soil-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.soil-photo {
+  height: 460px;
+}
+
+/* ---------- SAND SECTIONS ---------- */
+
+.section-sand {
+  background: var(--sand);
+}
+
+/* ---------- PLANT SOS ---------- */
+
+.sos .section-intro {
+  margin-bottom: 32px;
+}
+
+/* Pale yellow warning strip */
+.sos-warning {
+  margin-bottom: 40px;
+  padding: 16px 22px;
+  border-radius: 18px 0 18px 0;
+  color: #3d3200;
+  background: #e9d98a;
+}
+
+.sos-warning p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.sos-warning strong {
+  margin-right: 6px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+/* Three white cards in a row */
+.sos-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.sos-card {
+  padding: 28px;
+  border-top: 6px solid var(--sage-mid);
+  border-radius: 26px 0 26px 0;
+  color: var(--body-text);
+  background: var(--paper);
+}
+
+.section-dark .sos-card h3 {
+  margin-bottom: 8px;
+  color: var(--dark-green);
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+
+.sos-card dl {
+  margin: 0;
+}
+
+/* Small labels: What you see / Why it happens / How to fix it */
+.sos-card dt {
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sos-card dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Each card gets its own color on the top edge and labels */
+.sos-yellow {
+  border-top-color: #d8c14a;
+}
+
+.sos-yellow dt {
+  color: #8a7a12;
+}
+
+.sos-vines {
+  border-top-color: #7d8a3a;
+}
+
+.sos-vines dt {
+  color: var(--olive);
+}
+
+.sos-droop {
+  border-top-color: #6f8f8a;
+}
+
+.sos-droop dt {
+  color: #3f6560;
+}
+
+.sos-closing {
+  margin: 36px 0 0;
+  color: var(--paper);
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.sos-closing a {
+  margin-left: 14px;
+  color: var(--sage);
+  font-family: var(--font-sans);
+  font-size: 15px;
+}
+
+/* ---------- FOOTER ---------- */
+
+.site-footer {
+  padding: 28px 0;
+  /* thin line so it doesn't blend into the dark green Propagation section */
+  border-top: 1px solid var(--line-on-dark);
+  color: var(--sage);
+  background: var(--dark-green);
+  /* Box-shadow trick: a huge shadow in the footer color fills any empty
+     space below the footer, so short pages never show white under it */
+  box-shadow: 0 50vh 0 50vh var(--dark-green);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* The | between footer items */
+.footer-divider {
+  margin: 0 8px;
+  opacity: 0.6;
+}
+
+.site-footer a {
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+.site-footer a:hover {
+  color: var(--sage);
+}
+
+/* ---------- PHOTOS: TILT AND TAPE ---------- */
+
+.tilt-left {
+  transform: rotate(-2deg);
+}
+
+.tilt-right {
+  transform: rotate(2deg);
+}
+
+.step:nth-child(odd) img {
+  transform: rotate(-1.5deg);
+}
+
+.step:nth-child(even) img {
+  transform: rotate(1.5deg);
+}
+
+.taped {
+  position: relative;
+}
+
+.taped::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  width: 140px;
+  height: 48px;
+  margin: 0 auto;
+  background-image: url("../images/tape-light.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  transform: rotate(-3deg);
+}
+
+.tape-dark::before {
+  background-image: url("../images/tape-dark.png");
+}
+
+/* ---------- QUIRKY STEP PHOTOS ---------- */
+
+/* The curve in cubic-bezier() makes the photo overshoot and settle, like a bounce */
+.step img {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-radius 0.35s,
+    box-shadow 0.35s;
+}
+
+.step img:hover {
+  z-index: 5;
+  border-radius: 0 40px 0 40px;
+  box-shadow: 0 0 0 8px var(--paper), 0 18px 30px rgba(0, 0, 0, 0.4);
+}
+
+.step:nth-child(odd) img:hover {
+  transform: scale(1.2) rotate(3deg);
+}
+
+.step:nth-child(even) img:hover {
+  transform: scale(1.2) rotate(-3deg);
+}
+
+.care-list h3::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 16px;
+  margin-right: 10px;
+  background: var(--olive);
+  border-radius: 0 100% 0 100%;
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width: 1100px) {
+  .sos-cards {
+    gap: 16px;
+  }
+
+  .sos-card {
+    padding: 22px;
+  }
+
+  .journey-steps {
+    gap: 30px;
+  }
+
+  .journey-steps li:not(:last-child)::after {
+    right: -26px;
+    font-size: 22px;
+  }
+
+  .journey-steps h3 {
+    font-size: 21px;
+  }
+
+  /* Smaller screens: just the leaves; the name appears on hover */
+  .leaf-nav ul {
+    left: 12px;
+  }
+
+  .leaf-nav span {
+    display: none;
+  }
+
+  .leaf-nav a:hover span {
+    position: absolute;
+    left: 48px;
+    display: block;
+    white-space: nowrap;
+  }
+
+  .guide .container {
+    padding-left: 60px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+
+  .propagation-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 26px;
+  }
+
+  .step img {
+    height: 300px;
+  }
+
+  .supplies {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .soil-check {
+    padding: 28px;
+  }
+}
+
+/* ---------- COVER ON SMALLER SCREENS ---------- */
+
+/* Same layout as desktop, scaled down: sizes use vw (1vw = 1% of the screen width) */
+@media (max-width: 700px) {
+
+  /* Stops the tape from making the page scroll sideways */
+  .hero {
+    overflow: hidden;
+  }
+
+  .hero .container {
+    margin: 0 5vw;
+  }
+
+  .cover {
+    height: 86vw;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 0 1.2vw 3vw;
+    border-radius: 5vw;
+  }
+
+  .cover::before,
+  .cover::after {
+    width: 21vw;
+    height: 9vw;
+  }
+
+  .cover::before {
+    top: -3.5vw;
+    left: -4.5vw;
+  }
+
+  .cover::after {
+    right: -4.5vw;
+    bottom: -3.5vw;
+  }
+
+  .cover-intro {
+    top: 5vw;
+    left: 5vw;
+    font-size: 7vw;
+  }
+
+  .cover-side {
+    top: 5.4vw;
+    right: 5vw;
+    width: 42vw;
+  }
+
+  .cover-side p {
+    margin-bottom: 2.6vw;
+    font-size: 2.15vw;
+    line-height: 1.45;
+  }
+
+  .cover-side .button {
+    padding: 1.6vw 3vw;
+    font-size: 2.4vw;
+    box-shadow: 0 1px 0 rgba(35, 48, 0, 0.35);
+  }
+
+  .cover-side .button span {
+    margin-left: 1.5vw;
+    font-size: 3vw;
+  }
+
+  .cover-label {
+    top: 30.5vw;
+    bottom: auto;
+    font-size: 1.6vw;
+  }
+
+  .cover-label-left {
+    left: 5vw;
+  }
+
+  .cover-label-right {
+    right: 5vw;
+  }
+
+  .cover-art img {
+    bottom: 3vw;
+    left: 2%;
+    width: 96%;
+  }
+
+  .home .hero {
+    padding-top: 11vw;
+  }
+}
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+  .sos-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .sos-closing a {
+    display: block;
+    margin: 8px 0 0;
+  }
+
+  /* Steps stack on phones, arrows point down */
+  .journey {
+    margin-top: 56px;
+  }
+
+  .journey-intro {
+    margin-bottom: 36px;
+    font-size: 17px;
+  }
+
+  .journey-steps {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .journey-steps li:not(:last-child)::after {
+    content: "↓";
+    top: auto;
+    right: 0;
+    bottom: -44px;
+    left: 0;
+  }
+
+  /* Phones: the leaves become a row that sticks to the top while you scroll */
+  .leaf-nav {
+    height: auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .leaf-nav ul {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 10px 16px;
+  }
+
+  /* The vine tip only fits the up-and-down menu */
+  .leaf-nav ul::after {
+    display: none;
+  }
+
+  .leaf-nav ul::before {
+    top: 50%;
+    right: 16px;
+    bottom: auto;
+    left: 16px;
+    border-top: 3px solid var(--sage-mid);
+    border-left: 0;
+  }
+
+  .leaf-nav span,
+  .leaf-nav a:hover span {
+    position: static;
+    display: block;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .leaf-nav a::before {
+    width: 22px;
+    height: 27px;
+  }
+
+  .guide .container {
+    padding-left: 0;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  h1 {
+    font-size: 54px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  .propagation-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .step img {
+    height: 260px;
+  }
+
+  .step h3 {
+    font-size: 26px;
+  }
+
+  .care-photo {
+    height: 380px;
+  }
+
+  .soil-photo {
+    height: 300px;
+  }
+
+  .soil-check {
+    padding: 26px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .step:nth-child(odd) img:hover,
+  .step:nth-child(even) img:hover {
+    transform: scale(1.05) rotate(2deg);
+  }
+
+  .type-photo img {
+    height: 340px;
+  }
+
+  .quiz {
+    padding: 22px;
+  }
+
+  .quiz h3 {
+    font-size: 22px;
+  }
+
+  .quiz-option {
+    padding: 8px 14px;
+    font-size: 15px;
+  }
+
+  .taped::before {
+    top: -16px;
+    width: 110px;
+    height: 38px;
+  }
+}
